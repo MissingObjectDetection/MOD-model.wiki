@@ -1,4 +1,5 @@
 # Graduation Project
+## Contents
 
 ## Members
 | Student ID | Name   | Email             |
@@ -8,6 +9,8 @@
 |            | 임인범 |                   |
 | 201935069  | 신승건 | ssg2864@gmail.com |
 
+## Motivation
+## Project Description
 ## Tech Stack
 `React.js`, `Django`, `Tensorflow`, `OpenCV`, 
 
@@ -62,21 +65,21 @@ darknet.exe detector train cfg/coco.data cfg/yolov4.cfg yolov4.conv.137
 ```bash
 darknet.exe detector train cfg/coco.data cfg/yolov4.cfg yolov4.conv.137 -map
 ``` 
-![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/920f1472-9ece-4e6d-9ccf-ddd5e7cdbaa9)
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/920f1472-9ece-4e6d-9ccf-ddd5e7cdbaa9" width="60%" height="auto"/>
 
 ### Model Test trained as custom dataset
-![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/c9f3911e-ae10-444b-bb08-67599e2d6156)
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/c9f3911e-ae10-444b-bb08-67599e2d6156" width="60%" height="auto"/>
  
 ## Project Overview
 
 ### System Architecture
-![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/4b42be4f-c910-49bc-8cf5-3ed2fe430d9d)
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/4b42be4f-c910-49bc-8cf5-3ed2fe430d9d" width="60%" height="auto"/>
 
 ### Sequence Diagram
-![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/5167bb46-9dff-44cf-b32b-dec57389042b)
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/5167bb46-9dff-44cf-b32b-dec57389042b" width="60%" height="auto"/>
 
 ### Database schema
-![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/412b9bd2-78cf-4241-9188-cf3cd6c7d1dc)
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/412b9bd2-78cf-4241-9188-cf3cd6c7d1dc" width="60%" height="auto"/>
 
 ## Reference Open Source
 [Deepsort] https://github.com/theAIGuysCode/yolov4-deepsort
