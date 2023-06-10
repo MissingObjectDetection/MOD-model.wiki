@@ -14,6 +14,7 @@
 ## Tech Stack
 `React.js`, `Django`, `Tensorflow`, `OpenCV`, 
 
+## How to Use
 ## Demo Video
 
 ## Install
