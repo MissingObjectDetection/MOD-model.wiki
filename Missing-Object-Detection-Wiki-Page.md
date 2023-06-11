@@ -10,14 +10,59 @@
 | 201935069  | 신승건 | ssg2864@gmail.com |
 
 ## Motivation
-## Project Description
-## Tech Stack
-`React.js`, `Django`, `Tensorflow`, `OpenCV`, 
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/acccaf9a-fee7-409a-a3cc-37e8f628dffe" width="50%" height="auto"/>
+
+As the number of lost items in public places increases every year, 
+
+we wanted to develop an algorithm to identify lost items and develop a web service that could inform managers that lost items have occurred.
+
+
+## Brief Description
+
+### Detects people and objects from Live cams or videos, identifies the relationship between objects and people, and notifies you if it is considered lost.
 
 ## How to Use
+
+### Download Django Project
+
+```bash
+git clone https://github.com/MissingObjectDetection/MOD-back.git
+```
+
+### Open Project
+
+```bash
+cd MOD-back
+```
+
+### Run Django Server (PORT: 8000)
+```bash
+python manage.py runserver
+```
+
+
+### Download React Project
+```bash
+git clone https://github.com/MissingObjectDetection/MOD-front.git
+```
+
+### Open Project
+```bash
+cd MOD-front/hello/
+```
+
+### Run React Project (PORT: 3000)
+```bash
+npm start
+```
+
+After the above steps, connect localhost
+> http://localhost:3000 
+
 ## Demo Video
 
-## Install
+## Model Document
+### Dependencies
 ```
 activation==0.1.0
 anaconda-navigator==2.1.4
@@ -37,7 +82,7 @@ torchvision==0.8.2
 yacs==0.1.8
 ```
 
-## Run Deepsort with YOLOv4 weight
+### Run Deepsort with YOLOv4 weight
 ```bash
 # Run yolov4 deep sort object tracker on video
 python object_tracker.py --video ${your input video path} --output ${your output video path} --model yolov4
@@ -51,13 +96,14 @@ python object_tracker.py --video 0 --output ${your output video path} --model yo
 ```
 > default output video path → ./outputs/webcam.avi
 
-## Make custom dataset and YOLOv4 weight
-### Labeling Dataset
-![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/cf23487a-4a8d-469a-9a7a-a1c78bd50996)
-### Save label name to `coco.names` file
-![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/7af9903f-cfe3-4bd5-8755-bd9154c709f4)
+### Make custom dataset and YOLOv4 weight
+#### Labeling Dataset
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/cf23487a-4a8d-469a-9a7a-a1c78bd50996" width="50%" height="auto"/>
 
-### Generate model `.pb` file trained as custom dataset
+#### Save label name to `coco.names` file
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/7af9903f-cfe3-4bd5-8755-bd9154c709f4" width="50%" height="auto"/>
+
+#### Generate model `.pb` file trained as custom dataset
 ```bash
 darknet.exe detector train cfg/coco.data cfg/yolov4.cfg yolov4.conv.137
 ``` 
@@ -66,21 +112,40 @@ darknet.exe detector train cfg/coco.data cfg/yolov4.cfg yolov4.conv.137
 ```bash
 darknet.exe detector train cfg/coco.data cfg/yolov4.cfg yolov4.conv.137 -map
 ``` 
-<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/920f1472-9ece-4e6d-9ccf-ddd5e7cdbaa9" width="60%" height="auto"/>
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/920f1472-9ece-4e6d-9ccf-ddd5e7cdbaa9" width="50%" height="auto"/>
 
 ### Model Test trained as custom dataset
-<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/c9f3911e-ae10-444b-bb08-67599e2d6156" width="60%" height="auto"/>
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/c9f3911e-ae10-444b-bb08-67599e2d6156" width="50%" height="auto"/>
  
 ## Project Overview
 
+### Key Features
+| Main | Request | Processing | Result |
+| ---- | ------- | -----------| ------ |
+| <img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/fe8c52ea-7ae6-4118-9851-18fc79a4255f"/>|<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/1f4aec93-10fe-4890-9213-761f2c73010d" /> | <img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/b4740cf8-9df0-41ca-a324-345d6a32c4e8" /> | ![image](https://github.com/MissingObjectDetection/MOD-model/assets/54919474/2f1e6155-ce1f-4e5f-810f-c6fb91d7077d) |
+
+- Detecting Humans and Objects
+- Recognizing Relationships between human and object
+- Sending real-time result
+- If missing event detects, Alert to user
+
+
 ### System Architecture
 <img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/4b42be4f-c910-49bc-8cf5-3ed2fe430d9d" width="60%" height="auto"/>
+
+- When a client sends a request with an image, the server connects sockets to run a lost and found algorithm on the input image on the server. 
+- Pass real-time results obtained during execution through the socket to the client. It is also stored in the database.
+- When the algorithm is finished, the resulting image containing the bounding box is delivered to the client in response.
+- The client can re-review the image results and recall the results with the data stored in the database.
 
 ### Sequence Diagram
 <img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/5167bb46-9dff-44cf-b32b-dec57389042b" width="60%" height="auto"/>
 
 ### Database schema
 <img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/412b9bd2-78cf-4241-9188-cf3cd6c7d1dc" width="60%" height="auto"/>
+
+### Model Process
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/61e93b35-6183-4d16-980a-1bf1f51fb60b" width="60%" height="auto"/>
 
 ## Reference Open Source
 [Deepsort] https://github.com/theAIGuysCode/yolov4-deepsort
