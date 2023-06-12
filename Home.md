@@ -4,9 +4,9 @@
 ## Members
 | Student ID | Name   | Email             |
 | ---------- | ------ | ----------------- |
-| 201635817  | 배용호 |                   |
+| 201635817  | 배용호 | yhrewind2022@gmail.com 
 | 201732831  | 오현호 | dhgusgh@gachon.ac.kr |
-| 201835509  | 임인범 |                   |
+| 201835509  | 임인범 | dlsdlaqja888@gmail.com 
 | 201935069  | 신승건 | ssg2864@gmail.com |
 
 ## Motivation
