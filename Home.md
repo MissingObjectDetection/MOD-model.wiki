@@ -1,7 +1,7 @@
-# Graduation Project
-## Contents
+# Missing Object Detection
+> Graduation Project
 
-## Members
+## Team Members
 | Student ID | Name   | Email             |
 | ---------- | ------ | ----------------- |
 | 201635817  | 배용호 | yhrewind2022@gmail.com 
@@ -9,7 +9,7 @@
 | 201835509  | 임인범 | dlsdlaqja888@gmail.com 
 | 201935069  | 신승건 | ssg2864@gmail.com |
 
-## Motivation
+## 1. Motivation
 <img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/acccaf9a-fee7-409a-a3cc-37e8f628dffe" width="50%" height="auto"/>
 
 As the number of lost items in public places increases every year, 
@@ -17,13 +17,13 @@ As the number of lost items in public places increases every year,
 we wanted to develop an algorithm to identify lost items and develop a web service that could inform managers that lost items have occurred.
 
 
-## Brief Description
+## 2. Brief Description
 
-### Detects people and objects from Live cams or videos, identifies the relationship between objects and people, and notifies you if it is considered lost.
+**Detects people and objects from Live cams or videos, identifies the relationship between objects and people, and notifies you if it is considered lost.**
 
-## How to Use
+## 3. Getting Started
 
-### Download Django Project
+### Download Our Django Project
 
 ```bash
 git clone https://github.com/MissingObjectDetection/MOD-back.git
@@ -41,7 +41,7 @@ python manage.py runserver
 ```
 
 
-### Download React Project
+### Download Our React Project
 ```bash
 git clone https://github.com/MissingObjectDetection/MOD-front.git
 ```
@@ -59,9 +59,27 @@ npm start
 After the above steps, connect localhost
 > http://localhost:3000 
 
-## Demo Video
+## 4. How to use
 
-## Model Document
+### Step 1. Modify the IP address of the server for sending the video file at src/pages/VideoSend.js
+```javascript
+Axios.post('http://${IP address}:8000/mod/upload/', formData, config)
+   .then((response) => {
+        console.log('Success');
+    ...
+```
+> Use a localhost!
+
+### Step 2. Click and Select your video file
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/fcdd3467-7b85-402d-82e4-727aee3d4c17" width="40%" height="auto"/>
+
+### Step 3. You can receive the analyzed results from the model through a server.
+<img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/8933f971-b99a-41a8-b404-f72209cfeca4" width="60%" height="auto"/>
+
+## 5. Model Document
+### Requirements
+- Python: 3.9.12
+- CUDA: 11.2
 ### Dependencies
 ```
 activation==0.1.0
@@ -117,7 +135,7 @@ darknet.exe detector train cfg/coco.data cfg/yolov4.cfg yolov4.conv.137 -map
 ### Model Test trained as custom dataset
 <img src="https://github.com/MissingObjectDetection/MOD-model/assets/54919474/c9f3911e-ae10-444b-bb08-67599e2d6156" width="50%" height="auto"/>
  
-## Project Overview
+## 6. Project Overview
 
 ### Key Features
 | Main | Request | Processing | Result |
