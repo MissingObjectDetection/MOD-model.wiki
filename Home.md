@@ -53,6 +53,7 @@ cd MOD-front/hello/
 
 ### Run React Project (PORT: 3000)
 ```bash
+npm install
 npm start
 ```
 
